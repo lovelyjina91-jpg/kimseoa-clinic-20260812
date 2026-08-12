@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서아의 기초 문법 쌍둥이 클리닉 🌷</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f0f4f4; color: #2d3436; min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px; }
+  .wrap { width: 100%; max-width: 560px; }
+  .card { background: #fff; border-radius: 16px; padding: 26px 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  h1 { font-size: 1.25rem; color: #2e7d6e; margin-bottom: 6px; }
+  .sub { font-size: 0.88rem; color: #778; margin-bottom: 18px; line-height: 1.6; }
+  .badge { display: inline-block; background: #e4efec; color: #2e7d6e; font-size: 0.78rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #cdd; border-radius: 10px; }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.05rem; font-weight: bold; color: #fff; background: #2e7d6e; border: none; border-radius: 10px; cursor: pointer; }
+  .btn:disabled { background: #b8c4c2; cursor: default; }
+  .btn.sub-btn { background: #8fa5a1; }
+  .progress { font-size: 0.85rem; color: #789; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .srctag { display: inline-block; font-size: 0.75rem; color: #2e7d6e; background: #e8f3f1; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+  .bar { height: 6px; background: #e3ecea; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .bar > div { height: 100%; background: #2e7d6e; border-radius: 3px; width: 0; transition: width .25s; }
+  .cardbox { background: #fff8e6; border: 1px solid #f2e2b3; border-radius: 12px; padding: 16px 16px; margin-bottom: 14px; font-size: 0.95rem; line-height: 1.85; color: #4a4023; }
+  .cardbox h2 { font-size: 1.02rem; color: #a07800; margin-bottom: 10px; line-height: 1.5; }
+  .cardbox .ex { display: block; background: #fffdf6; border-left: 3px solid #e5cf8a; border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 0.92rem; }
+  .cardbox b { color: #8a6400; }
+  details.tip { background: #fff8e6; border: 1px solid #f2e2b3; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.9rem; line-height: 1.75; color: #6b5a1e; }
+  details.tip summary { cursor: pointer; font-weight: bold; color: #a07800; font-size: 0.85rem; }
+  details.tip .inner { margin-top: 8px; }
+  .qtext { font-size: 1.05rem; line-height: 1.75; margin-bottom: 16px; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 1rem; background: #f6f9f8; border: 1.5px solid #dde5e3; border-radius: 10px; cursor: pointer; line-height: 1.45; }
+  .choice:active { background: #e2efec; }
+  .num { color: #2e7d6e; font-weight: bold; margin-right: 6px; }
+  .short-box input { margin-bottom: 4px; }
+  .short-hint { font-size: 0.8rem; color: #9aa; margin-top: 2px; }
+  .score-big { font-size: 2rem; font-weight: bold; color: #2e7d6e; text-align: center; margin: 10px 0; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2e7d6e; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.75; }
+  .exp.wrong { border-left-color: #c0392b; }
+  .exp b { color: #2e7d6e; }
+  .exp.wrong .exp-head b { color: #c0392b; }
+  .ans-line { display: block; margin: 3px 0 6px; font-size: 0.85rem; color: #667; }
+  .footer { text-align: center; font-size: 0.8rem; color: #9ab; margin: 8px 0 20px; }
+  .hidden { display: none; }
+  .keyhint { text-align: center; font-size: 0.78rem; color: #9aa; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <div class="card" id="start-card">
+    <div class="badge">영핏 지나티처 · 기초 문법 클리닉</div>
+    <h1>서아의 기초 문법 쌍둥이 클리닉 🌷</h1>
+    <p class="sub">지금까지 배운 <b>명사 단원(Unit 1~2)</b>을 유형별로 모았어요.<br>
+    <b>5개 영역 × 10문항 = 총 50문항</b>, 영역마다 <b>개념 카드를 먼저</b> 읽고 문제를 풀어요.<br><br>
+    1영역 <b>명사 찾기</b>(10) · 2영역 <b>셀 수 있는 명사 / 셀 수 없는 명사</b>(10)<br>
+    3영역 <b>a · an · X</b>(10) · 4영역 <b>규칙 복수형</b>(10) · 5영역 <b>불규칙 복수형</b>(10)<br><br>
+    같은 유형을 <b>쌍둥이처럼 여러 번</b> 풀면서 규칙이 몸에 붙게 만들었어요 💪<br>
+    문제를 풀다가 헷갈리면 문제 위의 <b>[개념 카드 다시 보기]</b>를 누르면 돼요 💡<br>
+    한 영역이 끝날 때마다 결과를 복사해서 지나티처에게 카톡으로 보내주세요!<br>
+    풀던 기록은 자동 저장되니 중간에 꺼져도 이어서 할 수 있어요 😊<br>
+    천천히, 하나씩! 서아 화이팅 🌱 이름을 입력하고 시작하세요.</p>
+    <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="20" autocomplete="off">
+    <button class="btn" id="start-btn" disabled>1영역 개념 카드부터 보기</button>
+  </div>
+
+  <!-- 이어하기 화면 -->
+  <div class="card hidden" id="resume-card">
+    <h1>이어서 풀 수 있어요! 🔄</h1>
+    <p class="sub" id="resume-info"></p>
+    <button class="btn" id="resume-btn">이어서 하기</button>
+    <button class="btn sub-btn" id="restart-btn">처음부터 다시 하기</button>
+  </div>
+
+  <!-- 개념 카드 화면 -->
+  <div class="card hidden" id="cards-card">
+    <div class="progress"><span id="card-num"></span><span id="card-sec"></span></div>
+    <div class="bar"><div id="card-bar"></div></div>
+    <div class="cardbox" id="cardbox"></div>
+    <button class="btn" id="card-next">다음 카드 →</button>
+    <button class="btn sub-btn" id="card-prev">← 이전 카드</button>
+    <button class="btn sub-btn" id="card-skip">카드 건너뛰고 바로 문제 풀기</button>
+  </div>
+
+  <!-- 문제 화면 -->
+  <div class="card hidden" id="quiz-card">
+    <div class="progress"><span id="prog-num"></span><span id="prog-pct"></span></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <span class="srctag" id="srctag"></span>
+    <details class="tip" id="tipbox"><summary>💡 개념 카드 다시 보기 (헷갈리면 눌러요)</summary><div class="inner" id="tipinner"></div></details>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+    <p class="keyhint" id="keyhint">숫자키 1~4로도 선택할 수 있어요</p>
+  </div>
+
+  <!-- 영역별 결과 화면 -->
+  <div class="card hidden" id="sec-result-card">
+    <h1 id="sec-result-title"></h1>
+    <div class="score-big" id="sec-score"></div>
+    <p class="sub" id="sec-wrong" style="text-align:center"></p>
+    <button class="btn" id="sec-copy-btn"></button>
+    <button class="btn" id="next-sec-btn" style="background:#38699e"></button>
+    <div id="total-block" class="hidden" style="margin-top:22px; border-top:2px dashed #dde5e3; padding-top:18px">
+      <p class="sub" style="text-align:center; margin-bottom:4px">🏆 전체 최종 결과</p>
+      <div class="score-big" id="total-score"></div>
+      <p class="sub" id="total-detail" style="text-align:center"></p>
+      <button class="btn" id="total-copy-btn">전체 결과 복사 (카톡용)</button>
+    </div>
+    <div style="margin-top:20px">
+      <p class="sub" style="margin-bottom:10px">📝 이 영역 해설 — 틀린 문제 위주로 꼭 읽어보세요!</p>
+      <div id="sec-explanations"></div>
+    </div>
+  </div>
+
+  <div class="footer">영핏 지나티처 · 기초부터 탄탄하게! 서아 화이팅 🌷</div>
+</div>
+
+<script>
+"use strict";
+
+/* ══════ 결과 자동 전송 (영핏 공통, 학생 화면엔 표시 안 함) ══════ */
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try {
+      await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body });
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+/* ══════ 개념 카드 ══════ */
+var TIPS = {
+"1. 명사란? — 이름을 나타내는 말":
+"<b>명사</b>는 사람이나 사물의 <b>이름</b>을 나타내는 말이에요.<span class='ex'>rabbit(토끼) · table(탁자) · Yuna(유나) · Seoul(서울) · milk(우유) · love(사랑)</span>👀 이름인지 확인하는 방법은 간단해요. <b>'무엇?'</b>이라고 물었을 때 답이 되면 명사랍니다.<span class='ex'>무엇을 좋아해? → <b>milk</b>(명사) ✅<br>무엇이 필요해? → <b>butter</b>(명사) ✅</span>💛 <b>서아 포인트:</b> 눈에 안 보이는 것도 이름이 있으면 명사예요! love(사랑), joy(기쁨), time(시간), health(건강)도 전부 명사랍니다 😊",
+
+"2. 명사가 아닌 말 — 동사 · 형용사 구별하기":
+"명사가 <b>아닌</b> 말도 알아두면 문제가 훨씬 쉬워져요.<span class='ex'><b>동사</b> (움직임·상태를 나타내는 말)<br>→ want(원하다), sing(노래하다), have(가지다), is(이다), eat(먹다)<br><br><b>형용사</b> (어떤지 꾸며주는 말)<br>→ tall(키가 큰), good(좋은), small(작은), new(새로운), angry(화가 난)<br><br><b>기타</b> → and(그리고), very(매우), in(안에)</span>🔍 헷갈릴 땐 앞에 <b>'a/an'</b>이나 <b>'~을(를)'</b>을 붙여보세요. 어색하면 명사가 아니에요.<span class='ex'>a teacher (○ 명사) / a want (✗ 동사)<br>a flower (○ 명사) / a tall (✗ 형용사)</span>💛 <b>서아 포인트:</b> 시험지 12쪽 1번에서 <b>want</b>가 정답이었어요. juice와 Daniel은 <b>둘 다 명사</b>랍니다 — juice는 마시는 것의 이름, Daniel은 사람 이름이니까요! 명사인지 아닌지는 '셀 수 있느냐'와는 <b>다른 이야기</b>예요 🌟",
+
+"3. 셀 수 있는 명사 — 4가지 종류":
+"하나, 둘 <b>셀 수 있는</b> 명사예요. 교재의 4가지 묶음으로 외워요!<span class='ex'><b>직업</b> → student(학생) · teacher(선생님) · singer(가수) · artist(예술가)<br><b>동물 · 식물</b> → lion(사자) · elephant(코끼리) · flower(꽃) · orange(오렌지)<br><b>사물</b> → desk(책상) · chair(의자) · bike(자전거) · umbrella(우산)<br><b>장소</b> → house(집) · school(학교) · library(도서관) · igloo(이글루)</span>✅ 셀 수 있는 명사가 <b>하나</b>일 때는 앞에 <b>a</b> 또는 <b>an</b>을 써요.<span class='ex'>a student · a bike · <b>an</b> elephant</span>💛 <b>서아 포인트:</b> 이 네 묶음(직업·동물식물·사물·장소)에 들어가면 <b>거의 다 셀 수 있는 명사</b>예요!",
+
+"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!":
+"이 부분이 이번 단원에서 <b>가장 중요</b>해요. 교재의 4가지 묶음이에요.<span class='ex'><b>① 사람 이름</b> → Daniel · Tony · Jinwoo · Yuna<br><b>② 도시 · 나라</b> → Seoul · New York · Korea · Canada<br><b>③ 모양이 일정하지 않은 것</b> → air · water · juice · milk · coffee · sugar · bread · money · butter<br><b>④ 만지거나 볼 수 없는 것</b> → time · health · love · joy · luck · happiness</span>🚫 셀 수 없는 명사의 <b>3가지 금지 규칙</b><span class='ex'>① <b>a / an</b> 못 붙여요 → a water ✗ · a Busan ✗<br>② <b>-s</b> 못 붙여요 → waters ✗ · loves ✗<br>③ <b>숫자</b> 못 붙여요 → two milk ✗</span>💛 <b>서아 포인트:</b> 사람 이름(Tony)과 도시 이름(Seoul, Busan)이 <b>셀 수 없는 명사</b>라는 게 진짜 포인트예요! 세상에 하나뿐인 특별한 이름이라서 a/an을 붙이지 않아요. 그래서 <b>She is from Busan.</b>(○) / She is from <s>a</s> Busan.(✗) 랍니다 🌏",
+
+"5. a 와 an — 눈이 아니라 '발음'으로 결정!":
+"<b>a</b>와 <b>an</b>은 '하나의'라는 뜻이고, <b>셀 수 있는 명사가 하나</b>일 때 앞에 써요.<span class='ex'><b>a</b> + 자음 발음으로 시작 → <b>a</b> student · <b>a</b> bike · <b>a</b> chair · <b>a</b> tomato<br><b>an</b> + 모음 발음(a·e·i·o·u)으로 시작 → <b>an</b> elephant · <b>an</b> apple · <b>an</b> orange · <b>an</b> umbrella · <b>an</b> artist · <b>an</b> actor</span>🗣️ 왜 an을 쓸까요? '어 애플'보다 '<b>언</b> 애플'이 훨씬 발음하기 편하기 때문이에요.<br>💛 <b>서아 포인트:</b> 시험지 13쪽에 <b>It is an bike.</b>를 고치는 문제가 있었어요. bike는 <b>b(자음)</b>로 시작하니까 <b>It is a bike.</b>로 바꿔야 해요! 밑줄 친 부분을 <b>반드시 고쳐 쓰는</b> 문제라는 걸 기억해요 ✏️",
+
+"6. a/an을 쓰지 않는 자리 — X 표시 연습":
+"셀 수 <b>없는</b> 명사 앞에는 a도 an도 쓰지 않아요. 빈칸이면 <b>X</b>!<span class='ex'>I need ( <b>X</b> ) butter. — 버터는 셀 수 없어요<br>Give me ( <b>X</b> ) water. — 물도 셀 수 없어요<br>He is ( <b>an</b> ) artist. — 예술가는 셀 수 있고 a 발음! → an<br>There is ( <b>a</b> ) chair in the room. — 의자는 셀 수 있고 c 발음 → a</span>⚠️ 자주 나오는 함정 문장들이에요.<span class='ex'>She is from <b>an</b> England. ✗ → She is from England. (나라 이름)<br><b>A</b> love is beautiful. ✗ → <b>Love</b> is beautiful. (감정)<br>Seoul is a large city. (○ — 여기서 a는 <b>city</b> 앞에 붙은 거예요!)</span>💛 <b>서아 포인트:</b> 빈칸을 보면 <b>먼저 뒤의 명사가 셀 수 있는지</b>부터 확인! 셀 수 없으면 망설이지 말고 <b>X</b> 예요 😊",
+
+"7. 규칙 복수형 ① — +s 와 +es":
+"명사가 <b>둘 이상</b>이면 복수형으로 바꿔요.<span class='ex'><b>대부분의 명사 → +s</b><br>star → star<b>s</b> · hat → hat<b>s</b> · bird → bird<b>s</b> · boy → boy<b>s</b><br><br><b>-s, -x, -ch, -sh, '자음+o'로 끝나면 → +es</b><br>bus → bus<b>es</b> · box → box<b>es</b><br>church → church<b>es</b> · <b>bench → benches</b><br>dish → dish<b>es</b><br>potato → potato<b>es</b> · tomato → tomato<b>es</b></span>🗣️ 왜 es일까요? '벤치스'는 발음이 걸리지만 '벤치<b>이</b>즈'는 부드럽게 나오죠? 그래서 <b>e</b>가 꼭 들어가야 해요.<br>💛 <b>서아 포인트:</b> 시험지 16쪽에서 bench를 <b>bencs</b>로 썼어요. 두 가지만 챙기면 완벽해요 — ① <b>h를 빠뜨리지 않기</b>(ben<b>ch</b>) ② <b>-ch로 끝나니 es</b> 붙이기! → <b>benches</b> ✍️",
+
+"8. 규칙 복수형 ② — -ies / -ves 와 예외":
+"<span class='ex'><b>'자음 + y'로 끝나면 → y를 빼고 -ies</b><br>lady → lad<b>ies</b> · baby → bab<b>ies</b> · city → cit<b>ies</b><br>⚠️ 단, <b>모음 + y</b>는 그냥 -s! → boy → boy<b>s</b> · day → day<b>s</b><br><br><b>-f, -fe로 끝나면 → f를 빼고 -ves</b><br>leaf → lea<b>ves</b> · knife → kni<b>ves</b> · life → li<b>ves</b></span>⭐ <b>예외 2개는 통째로 외워요!</b><span class='ex'>piano → piano<b>s</b> (pianoes ✗)<br>roof → roof<b>s</b> (rooves ✗)</span>💡 piano는 o로 끝나지만 <b>-s만</b>, roof는 f로 끝나지만 <b>-s만</b> 붙여요. 규칙을 따르지 않는 <b>말썽꾸러기 2형제</b>라고 기억해요 😄<br>💛 <b>서아 포인트:</b> 시험에 '예외'를 묻는 문제가 꼭 나와요. <b>피아노와 지붕</b>은 그냥 s! 랑랑 외워두면 절대 안 틀려요 🎹🏠",
+
+"9. 불규칙 복수형 & 단수형=복수형":
+"<span class='ex'><b>통째로 모양이 바뀌는 명사</b><br>man → <b>men</b> (남자들)<br>woman → <b>women</b> (여자들)<br>foot → <b>feet</b> (발들)<br>tooth → <b>teeth</b> (이들)<br>child → <b>children</b> (아이들)<br>mouse → <b>mice</b> (쥐들)</span><span class='ex'><b>단수형과 복수형이 똑같은 명사</b><br>fish → <b>fish</b> (물고기)<br>sheep → <b>sheep</b> (양)<br>deer → <b>deer</b> (사슴)</span>⚠️ 이미 '여럿'이라는 뜻이 들어 있으니 <b>s를 또 붙이면 안 돼요</b>! childrens ✗ · feets ✗ · sheeps ✗<br>💛 <b>서아 포인트:</b> There are five <b>sheep</b> on the farm. — five(다섯)가 있어도 sheep은 <b>그대로</b>예요. 물고기·양·사슴은 아무리 많아도 옷을 갈아입지 않는답니다 🐑🐟🦌",
+
+"10. 복수형 총정리 — 순서대로 확인하기":
+"복수형 문제는 <b>이 순서</b>로 확인하면 절대 안 틀려요! 🎯<span class='ex'><b>1단계</b> 불규칙인가? (man·woman·foot·tooth·child·mouse) → 통째로 바꾸기<br><b>2단계</b> 모양이 같은 말인가? (fish·sheep·deer) → 그대로 두기<br><b>3단계</b> 예외인가? (piano·roof) → -s만 붙이기<br><b>4단계</b> -s, -x, -ch, -sh, 자음+o로 끝나나? → -es<br><b>5단계</b> 자음+y로 끝나나? → -ies (모음+y면 -s)<br><b>6단계</b> -f, -fe로 끝나나? → -ves<br><b>7단계</b> 위에 다 아니면 → 그냥 -s</span>💛 <b>서아 포인트:</b> 급하게 쓰지 말고 <b>끝 글자를 손가락으로 짚으면서</b> 1단계부터 내려오면 돼요. 서아는 이미 cities, babies, leaves, knives, children, feet 같은 어려운 것들을 다 맞혔어요 — 정말 잘하고 있어요! 👏"
+};
+
+var ALL = [
+/* ═══════════ 1영역 · 명사 찾기 (1~10) ═══════════ */
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"<b>[교재 12쪽 1번 쌍둥이]</b><br>다음 중 <b>명사가 아닌</b> 것은?","choices":["want","teacher","juice","Daniel"],"answer":"want","exp":"정답은 <b>want</b>! ✏️<br>want는 '원하다'라는 <b>동사</b>예요. 움직임이나 마음을 나타내는 말이라 이름이 아니랍니다.<br>👀 나머지는 전부 <b>명사</b>예요!<br>· teacher = 직업 이름 ✅<br>· juice = 마시는 것의 이름 ✅ (셀 수 없을 뿐 명사예요!)<br>· Daniel = 사람 이름 ✅ (이것도 명사랍니다)<br>💡 <b>'셀 수 없다 = 명사가 아니다'가 아니에요!</b> 셀 수 없어도 이름이면 명사예요 🌟"},
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"다음 중 <b>명사가 아닌</b> 것은?","choices":["tall","flower","joy","desk"],"answer":"tall","exp":"정답은 <b>tall</b>! 📏<br>tall은 '키가 큰'이라는 <b>형용사</b>예요. 어떤지 꾸며주는 말이라 이름이 아니에요.<br>· flower(꽃) = 식물 이름 ✅<br>· joy(기쁨) = 눈에 안 보이지만 감정의 이름 ✅<br>· desk(책상) = 사물 이름 ✅<br>💡 앞에 <b>a</b>를 붙여봐요. a flower(○), a desk(○), a tall(✗) — 어색하면 명사가 아니에요!"},
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"다음 중 <b>명사인</b> 것은?","choices":["money","sing","very","good"],"answer":"money","exp":"정답은 <b>money</b>! 💰<br>money(돈)는 사물의 이름이니까 <b>명사</b>예요.<br>· sing(노래하다) = 동사<br>· very(매우) = 꾸며주는 말(부사)<br>· good(좋은) = 형용사<br>💡 money는 셀 수 없는 명사지만, <b>명사인 건 확실</b>해요!"},
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"다음 중 <b>명사가 아닌</b> 것은?","choices":["angry","Seoul","singer","luck"],"answer":"angry","exp":"정답은 <b>angry</b>! 😤<br>angry는 '화가 난'이라는 <b>형용사</b>예요.<br>· Seoul(서울) = 도시 이름 ✅ 명사<br>· singer(가수) = 직업 이름 ✅ 명사<br>· luck(운) = 눈에 안 보이는 것의 이름 ✅ 명사<br>💡 Seoul처럼 <b>고유한 이름</b>도 당당한 명사예요!"},
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"다음 중 <b>명사가 아닌</b> 것은?","choices":["have","house","health","Tony"],"answer":"have","exp":"정답은 <b>have</b>! 🤲<br>have는 '가지고 있다'라는 <b>동사</b>예요.<br>· house(집) = 장소 이름 ✅<br>· health(건강) = 만질 수 없지만 이름 ✅<br>· Tony = 사람 이름 ✅<br>💡 health, love, joy, time처럼 <b>만질 수 없는 것</b>도 이름이 있으면 명사랍니다!"},
+{"src":"1. 명사란? — 이름을 나타내는 말","q":"<b>명사</b>는 무엇을 나타내는 말인가요?","choices":["사람이나 사물의 이름","움직임이나 동작","모양이나 성질","시간이나 장소를 꾸며주는 말"],"answer":"사람이나 사물의 이름","exp":"정답은 <b>사람이나 사물의 이름</b>! 📛<br>명사(名詞)의 '명(名)'이 바로 <b>이름</b>이라는 뜻이에요.<br>rabbit(토끼) · table(탁자) · Yuna(유나) · Seoul(서울) · milk(우유) · love(사랑) — 전부 무언가의 이름이죠?<br>💡 움직임을 나타내는 말은 <b>동사</b>, 모양·성질을 꾸며주는 말은 <b>형용사</b>예요."},
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"다음 중 <b>명사가 아닌</b> 것은?","choices":["small","library","air","artist"],"answer":"small","exp":"정답은 <b>small</b>! 🔍<br>small은 '작은'이라는 <b>형용사</b>예요.<br>· library(도서관) = 장소 이름 ✅<br>· air(공기) = 모양이 일정하지 않지만 이름 ✅<br>· artist(예술가) = 직업 이름 ✅<br>💡 air는 눈에 안 보여도 명사예요. '보이느냐'가 아니라 <b>'이름이냐'</b>가 기준이에요!"},
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"다음 중 <b>명사끼리</b> 짝지은 것은?","choices":["desk - happiness","tall - flower","sing - money","new - school"],"answer":"desk - happiness","exp":"정답은 <b>desk - happiness</b>! ✅<br>desk(책상)는 사물 이름, happiness(행복)는 감정의 이름 — 둘 다 명사예요.<br>나머지 짝에는 명사가 아닌 말이 하나씩 섞여 있어요.<br>· tall(형용사) · sing(동사) · new(형용사)<br>💡 두 개 다 확인해야 하는 문제! 하나만 보고 고르면 함정에 빠져요 🎯"},
+{"src":"2. 명사가 아닌 말 — 동사 · 형용사 구별하기","q":"다음 중 <b>명사가 아닌</b> 것은?","choices":["eat","bike","Canada","time"],"answer":"eat","exp":"정답은 <b>eat</b>! 🍽️<br>eat은 '먹다'라는 <b>동사</b>예요.<br>· bike(자전거) = 사물 이름 ✅<br>· Canada(캐나다) = 나라 이름 ✅<br>· time(시간) = 만질 수 없는 것의 이름 ✅<br>💡 나라 이름도 명사! 다만 <b>셀 수는 없는</b> 명사랍니다 🌏"},
+{"src":"1. 명사란? — 이름을 나타내는 말","type":"short","q":"다음 중 <b>명사</b>를 하나만 골라 쓰세요.<br><b>flower / tall / and</b>","answers":["flower"],"answer":"flower","hint":"이름을 나타내는 말을 소문자로 쓰세요","exp":"정답은 <b>flower</b>! 🌸<br>flower(꽃)는 식물의 <b>이름</b>이니까 명사예요.<br>· tall(키가 큰) = 형용사<br>· and(그리고) = 이어주는 말<br>💡 1영역 끝! 명사는 <b>이름</b>, 동사는 <b>움직임</b>, 형용사는 <b>꾸밈</b> — 이 세 가지만 구별하면 돼요. 잘하고 있어요 👏"},
+
+/* ═══════════ 2영역 · 셀 수 있는 명사 / 셀 수 없는 명사 (11~20) ═══════════ */
+{"src":"3. 셀 수 있는 명사 — 4가지 종류","q":"<b>[교재 12쪽 3번 쌍둥이]</b><br>다음 중 <b>셀 수 있는</b> 명사는?","choices":["house","air","coffee","happiness"],"answer":"house","exp":"정답은 <b>house</b>! 🏠<br>집은 한 채, 두 채 셀 수 있는 <b>장소</b>예요 → a house, two house<b>s</b> ✅<br>· air(공기) = 모양이 일정하지 않아요 ❌<br>· coffee(커피) = 마시는 것, 모양이 일정하지 않아요 ❌<br>· happiness(행복) = 만지거나 볼 수 없어요 ❌"},
+{"src":"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!","q":"<b>[교재 12쪽 4번 쌍둥이]</b><br>다음 중 <b>셀 수 없는</b> 명사는?","choices":["Tony","bike","library","monkey"],"answer":"Tony","exp":"정답은 <b>Tony</b>! 👦<br>Tony는 <b>사람 이름</b>이에요. 사람 이름은 세상에 하나뿐인 특별한 이름이라 <b>셀 수 없는 명사</b>랍니다.<br>· bike(자전거) = 사물 ✅ 셀 수 있어요<br>· library(도서관) = 장소 ✅<br>· monkey(원숭이) = 동물 ✅<br>💡 <b>사람 이름 · 도시 · 나라</b>는 셀 수 없는 팀! 이번 단원의 가장 중요한 포인트예요 🌟"},
+{"src":"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!","q":"다음 중 <b>셀 수 없는</b> 명사는?","choices":["luck","student","flower","chair"],"answer":"luck","exp":"정답은 <b>luck</b>! 🍀<br>luck(운)은 <b>만지거나 볼 수 없는 것</b>이라 셀 수 없어요.<br>같은 팀: time(시간) · health(건강) · love(사랑) · joy(기쁨) · happiness(행복)<br>· student(직업) · flower(식물) · chair(사물)는 모두 셀 수 있어요 ✅"},
+{"src":"3. 셀 수 있는 명사 — 4가지 종류","q":"다음 중 <b>셀 수 있는</b> 명사는?","choices":["singer","sugar","juice","joy"],"answer":"singer","exp":"정답은 <b>singer</b>! 🎤<br>가수는 한 명, 두 명 셀 수 있는 <b>직업</b>이에요 → a singer, two singer<b>s</b> ✅<br>· sugar(설탕) = 가루라 모양이 일정하지 않아요 ❌<br>· juice(주스) = 액체 ❌<br>· joy(기쁨) = 만질 수 없어요 ❌"},
+{"src":"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!","q":"<b>Seoul</b>은 어떤 명사인가요?","choices":["셀 수 없는 명사 (도시 이름)","셀 수 있는 명사 (장소)","명사가 아니에요","셀 수 있는 명사 (사물)"],"answer":"셀 수 없는 명사 (도시 이름)","exp":"정답은 <b>셀 수 없는 명사 (도시 이름)</b>! 🌆<br>Seoul은 세상에 하나뿐인 <b>도시 이름</b>이라 셀 수 없어요.<br>같은 팀: New York · Korea · Canada · Busan<br>💡 그래서 <b>a Seoul ✗</b>, <b>She is from Busan.</b>(○)처럼 a를 붙이지 않아요!"},
+{"src":"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!","q":"다음 중 <b>셀 수 없는 명사끼리</b> 짝지은 것은?","choices":["water - love","desk - milk","Yuna - lion","bread - school"],"answer":"water - love","exp":"정답은 <b>water - love</b>! 💧💕<br>water는 모양이 일정하지 않고, love는 만질 수 없어요. 둘 다 셀 수 없는 명사예요.<br>나머지 짝에는 <b>셀 수 있는 명사</b>가 하나씩 섞여 있어요.<br>· desk(사물) ✅ · lion(동물) ✅ · school(장소) ✅<br>💡 짝 문제는 <b>두 개 모두</b> 확인해야 해요 🎯"},
+{"src":"3. 셀 수 있는 명사 — 4가지 종류","q":"다음 중 <b>성격이 다른</b> 하나는?","choices":["butter","elephant","umbrella","teacher"],"answer":"butter","exp":"정답은 <b>butter</b>! 🧈<br>butter만 <b>셀 수 없는 명사</b>예요. 버터는 잘라서 쓰니까 모양이 일정하지 않죠?<br>· elephant(동물) · umbrella(사물) · teacher(직업)은 모두 셀 수 있는 명사예요 ✅<br>💡 '다른 하나'를 찾는 문제는 먼저 <b>공통점</b>을 찾아보면 쉬워요!"},
+{"src":"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!","q":"( ) 안에 알맞은 말을 고르세요.<br><b>나는 우유를 좋아한다. → I like ( ).</b>","choices":["milk","a milk","milks","two milk"],"answer":"milk","exp":"정답은 <b>milk</b>! 🥛<br>milk는 셀 수 없는 명사라서 <b>3가지 금지 규칙</b>이 있어요.<br>① a/an ✗ ② -s ✗ ③ 숫자 ✗<br>그래서 아무것도 붙이지 않은 <b>milk</b> 그대로가 정답이에요.<br>💡 셀 수 없는 명사는 <b>혼자 있을 때가 가장 편한</b> 친구예요 😊"},
+{"src":"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!","q":"다음 중 <b>셀 수 없는</b> 명사는?","choices":["money","desk","igloo","artist"],"answer":"money","exp":"정답은 <b>money</b>! 💰<br>동전과 지폐는 셀 수 있지만, money 자체는 <b>모양이 일정하지 않아</b> 셀 수 없는 명사로 다뤄요.<br>그래서 a money ✗ / moneys ✗<br>· desk(사물) · igloo(장소) · artist(직업)은 모두 셀 수 있어요 ✅"},
+{"src":"4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!","type":"short","q":"'사랑'을 뜻하는 <b>셀 수 없는 명사</b>를 영어로 쓰세요. (소문자로)","answers":["love"],"answer":"love","hint":"l로 시작하는 4글자 낱말이에요","exp":"정답은 <b>love</b>! 💗<br>사랑은 만지거나 볼 수 없으니 셀 수 없는 명사예요.<br>그래서 <b>A love is beautiful. ✗ → Love is beautiful. (○)</b> 처럼 a를 빼야 해요.<br>💡 2영역 끝! 셀 수 없는 4묶음 — <b>사람 이름 · 도시나라 · 모양이 일정하지 않은 것 · 만질 수 없는 것</b>. 정말 잘했어요 👏"},
+/* ═══════════ 3영역 · a · an · X (21~30) ═══════════ */
+{"src":"5. a 와 an — 눈이 아니라 '발음'으로 결정!","q":"( ) 안에 알맞은 말을 고르세요.<br><b>He is ( ) artist.</b>","choices":["an","a","X (안 씀)","two"],"answer":"an","exp":"정답은 <b>an</b>! 🎨<br>artist는 <b>a(모음)</b> 발음으로 시작하니까 an을 써요.<br>artist는 직업 이름 → 셀 수 있는 명사 → 하나일 때 a/an이 필요해요 ✅<br>💡 같은 이유로 <b>an actor</b>(배우 한 명)도 an이랍니다!"},
+{"src":"6. a/an을 쓰지 않는 자리 — X 표시 연습","q":"( ) 안에 알맞은 말을 고르세요.<br><b>I need ( ) butter.</b>","choices":["X (안 씀)","a","an","two"],"answer":"X (안 씀)","exp":"정답은 <b>X (안 씀)</b>! 🧈<br>butter는 모양이 일정하지 않은 <b>셀 수 없는 명사</b>라서 a도 an도 붙이지 않아요.<br>I need butter. (○) / I need <s>a</s> butter. (✗)<br>💡 빈칸을 보면 <b>뒤의 명사가 셀 수 있는지</b>부터 확인하는 습관! 😊"},
+{"src":"6. a/an을 쓰지 않는 자리 — X 표시 연습","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Give me ( ) water.</b>","choices":["X (안 씀)","a","an","three"],"answer":"X (안 씀)","exp":"정답은 <b>X (안 씀)</b>! 💧<br>water도 셀 수 없는 명사예요. a water ✗ / waters ✗ / three water ✗<br>Give me water. 이렇게 그냥 쓰면 완벽해요 ✅"},
+{"src":"5. a 와 an — 눈이 아니라 '발음'으로 결정!","q":"( ) 안에 알맞은 말을 고르세요.<br><b>There is ( ) chair in the room.</b>","choices":["a","an","X (안 씀)","two"],"answer":"a","exp":"정답은 <b>a</b>! 🪑<br>chair는 <b>ch(자음)</b> 발음으로 시작하니까 a를 써요.<br>의자는 셀 수 있는 사물이고, 문장에 <b>is</b>가 있으니 하나라는 뜻이에요 ✅<br>💡 There is + <b>하나</b> / There are + <b>여럿</b> 이랍니다!"},
+{"src":"5. a 와 an — 눈이 아니라 '발음'으로 결정!","q":"<b>[교재 12쪽 2번 쌍둥이]</b><br>명사 앞에 <b>a나 an이 잘못 쓰인</b> 것은?","choices":["a apple","a tomato","a strawberry","a carrot"],"answer":"a apple","exp":"정답은 <b>a apple</b>! 🍎<br>apple은 <b>a(모음)</b> 발음으로 시작하니까 <b>an apple</b>이 맞아요.<br>tomato, strawberry, carrot은 모두 자음으로 시작해서 a가 맞습니다 ✅<br>💡 '잘못 쓰인 것'을 찾는 문제예요. 첫 글자가 <b>a·e·i·o·u</b>인 낱말부터 찾아보세요! 🔍"},
+{"src":"6. a/an을 쓰지 않는 자리 — X 표시 연습","q":"<b>[교재 11쪽 7번 쌍둥이]</b><br>밑줄 친 부분이 <b>어색한</b> 것은?","choices":["She is from an England.","Sugar is sweet.","I have a brother.","He is an actor."],"answer":"She is from an England.","exp":"정답은 <b>She is from an England.</b> 🇬🇧<br>England는 <b>나라 이름</b>이라 셀 수 없는 명사예요. 그래서 an을 붙이면 안 돼요!<br>→ She is from <b>England</b>. (○)<br>· Sugar is sweet. (○ 셀 수 없어서 그냥 씀)<br>· I have a brother. (○ 사람은 셀 수 있어요)<br>· He is an actor. (○ actor는 모음 발음)"},
+{"src":"5. a 와 an — 눈이 아니라 '발음'으로 결정!","q":"밑줄 친 부분을 <b>바르게 고친</b> 것은?<br><b>It is an bike.</b>","choices":["It is a bike.","It is an bikes.","It is bike.","It is an bike."],"answer":"It is a bike.","exp":"정답은 <b>It is a bike.</b> 🚲<br>bike는 <b>b(자음)</b> 발음으로 시작하니까 an이 아니라 <b>a</b>를 써야 해요.<br>💡 이런 문제는 <b>반드시 고쳐 쓰는</b> 문제예요! 그대로 옮겨 적으면 안 되고, an을 a로 바꿔야 완성이랍니다 ✏️ 이 부분만 챙기면 서아는 완벽해요 💪"},
+{"src":"6. a/an을 쓰지 않는 자리 — X 표시 연습","q":"밑줄 친 부분을 <b>바르게 고친</b> 것은?<br><b>She is from a Busan.</b>","choices":["She is from Busan.","She is from an Busan.","She is from Busans.","She is from the a Busan."],"answer":"She is from Busan.","exp":"정답은 <b>She is from Busan.</b> 🏙️<br>Busan은 <b>도시 이름</b>이라 셀 수 없는 명사예요. a를 <b>지워야</b> 맞습니다.<br>💡 도시·나라·사람 이름 앞에서는 a/an을 통째로 빼요! Seoul, Korea, Canada, Tony 모두 마찬가지랍니다 🌏"},
+{"src":"5. a 와 an — 눈이 아니라 '발음'으로 결정!","q":"( ) 안에 알맞은 말을 고르세요.<br><b>I have ( ) umbrella.</b>","choices":["an","a","X (안 씀)","two"],"answer":"an","exp":"정답은 <b>an</b>! ☔<br>umbrella는 <b>u(모음)</b> 발음으로 시작하니까 an을 써요.<br>모음 5형제 <b>a · e · i · o · u</b>로 시작하면 an!<br>an <b>a</b>pple · an <b>e</b>lephant · an <b>i</b>gloo · an <b>o</b>range · an <b>u</b>mbrella 🌟"},
+{"src":"5. a 와 an — 눈이 아니라 '발음'으로 결정!","type":"short","q":"빈칸에 <b>a</b> 또는 <b>an</b> 중 알맞은 것을 쓰세요.<br><b>He is ( ) actor.</b>","answers":["an"],"answer":"an","hint":"a 또는 an 중 하나만 쓰세요","exp":"정답은 <b>an</b>! 🎬<br>actor는 <b>a(모음)</b> 발음으로 시작하니까 an actor예요.<br>💡 3영역 끝! 규칙은 딱 세 가지예요 —<br>① 모음 발음 → <b>an</b> ② 자음 발음 → <b>a</b> ③ 셀 수 없는 명사 → <b>아무것도 안 씀</b> 👏"},
+
+/* ═══════════ 4영역 · 규칙 복수형 (31~40) ═══════════ */
+{"src":"7. 규칙 복수형 ① — +s 와 +es","q":"( ) 안에 알맞은 말을 고르세요.<br><b>The park has three ( ). (bench)</b>","choices":["benches","benchs","bencs","benchies"],"answer":"benches","exp":"정답은 <b>benches</b>! 🪑<br>bench는 <b>-ch</b>로 끝나니까 <b>-es</b>를 붙여요 → bench + es = <b>benches</b><br>🗣️ '벤치스'는 발음이 걸리지만 '벤치<b>이</b>즈'는 부드럽죠? 그래서 e가 꼭 필요해요.<br>💡 <b>h를 빠뜨리지 않기!</b> ben<b>ch</b> 안에 c와 h가 나란히 있어요. 천천히 c-h-e-s 순서로 써보면 완벽해요 ✍️"},
+{"src":"7. 규칙 복수형 ① — +s 와 +es","q":"( ) 안에 알맞은 말을 고르세요.<br><b>There are two ( ) in the room. (box)</b>","choices":["boxes","boxs","boxies","boxen"],"answer":"boxes","exp":"정답은 <b>boxes</b>! 📦<br>box는 <b>-x</b>로 끝나니까 <b>-es</b>를 붙여요.<br>같은 규칙 친구들: bus → bus<b>es</b> · church → church<b>es</b> · dish → dish<b>es</b><br>💡 <b>-s, -x, -ch, -sh</b>로 끝나면 무조건 -es! 네 개를 리듬으로 외워봐요 🎵"},
+{"src":"7. 규칙 복수형 ① — +s 와 +es","q":"( ) 안에 알맞은 말을 고르세요.<br><b>We visited two ( ). (church)</b>","choices":["churches","churchs","churchies","churchen"],"answer":"churches","exp":"정답은 <b>churches</b>! ⛪<br>church도 <b>-ch</b>로 끝나니까 <b>-es</b>예요.<br>bench와 church는 <b>쌍둥이</b>! 둘 다 ch로 끝나서 es를 붙인답니다.<br>bench → bench<b>es</b> / church → church<b>es</b> ✅"},
+{"src":"7. 규칙 복수형 ① — +s 와 +es","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Cut the ( ) in half. (potato)</b>","choices":["potatoes","potatos","potatoies","potatoen"],"answer":"potatoes","exp":"정답은 <b>potatoes</b>! 🥔<br>potato는 <b>'자음 + o'</b>로 끝나니까 <b>-es</b>를 붙여요. (t는 자음이죠?)<br>같은 친구: tomato → tomato<b>es</b> 🍅<br>💡 감자와 토마토는 짝꿍! 둘 다 -es 랍니다 😄"},
+{"src":"8. 규칙 복수형 ② — -ies / -ves 와 예외","q":"( ) 안에 알맞은 말을 고르세요.<br><b>She has two ( ). (baby)</b>","choices":["babies","babys","babyes","babyies"],"answer":"babies","exp":"정답은 <b>babies</b>! 👶<br>baby는 <b>b + y</b> — y 앞이 <b>자음</b>이죠? y를 지우고 <b>-ies</b>를 붙여요.<br>bab<s>y</s> + ies = <b>babies</b><br>같은 친구들: lady → lad<b>ies</b> · city → cit<b>ies</b> · candy → cand<b>ies</b><br>💡 서아는 교재에서 babies와 cities를 정확히 맞혔어요! 이미 잘 알고 있는 규칙이에요 👏"},
+{"src":"8. 규칙 복수형 ② — -ies / -ves 와 예외","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Two ( ) are playing soccer. (boy)</b>","choices":["boys","boies","boyes","boyies"],"answer":"boys","exp":"정답은 <b>boys</b>! ⚽ 여기가 큰 함정이에요 🎯<br>boy도 y로 끝나지만, y 앞이 <b>모음 o</b>예요! <b>모음 + y</b>일 때는 그냥 <b>-s</b>만 붙여요.<br>boy → boy<b>s</b> · day → day<b>s</b> · key → key<b>s</b> · toy → toy<b>s</b><br>💡 y를 보면 <b>바로 앞 글자</b>부터 확인! 자음이면 -ies, 모음이면 -s 😊"},
+{"src":"8. 규칙 복수형 ② — -ies / -ves 와 예외","q":"( ) 안에 알맞은 말을 고르세요.<br><b>The tree has a lot of ( ). (leaf)</b>","choices":["leaves","leafs","leafes","leavies"],"answer":"leaves","exp":"정답은 <b>leaves</b>! 🍃<br>leaf는 <b>-f</b>로 끝나니까 <b>f를 v로 바꾸고 -es</b>를 붙여요.<br>lea<s>f</s> + ves = <b>leaves</b><br>같은 친구들: knife → kni<b>ves</b> · life → li<b>ves</b> · wolf → wol<b>ves</b>"},
+{"src":"8. 규칙 복수형 ② — -ies / -ves 와 예외","q":"( ) 안에 알맞은 말을 고르세요.<br><b>The house has two ( ). (roof)</b>","choices":["roofs","rooves","roofes","roofies"],"answer":"roofs","exp":"정답은 <b>roofs</b>! 🏠 <b>예외</b>랍니다!<br>보통 -f로 끝나면 -ves를 붙이지만, <b>roof는 예외</b>라서 그냥 <b>-s</b>만 붙여요.<br>roof → roof<b>s</b> (rooves ✗)<br>💡 leaf는 leaves, roof는 roofs — 얼핏 비슷해 보여도 <b>roof만 예외</b>! 이건 통째로 외워야 해요 📌"},
+{"src":"8. 규칙 복수형 ② — -ies / -ves 와 예외","q":"( ) 안에 알맞은 말을 고르세요.<br><b>There are three ( ) in the music room. (piano)</b>","choices":["pianos","pianoes","pianoies","pianoen"],"answer":"pianos","exp":"정답은 <b>pianos</b>! 🎹 이것도 <b>예외</b>예요!<br>보통 o로 끝나면 -es지만(potato → potatoes), <b>piano는 예외</b>라서 <b>-s</b>만 붙여요.<br>piano → piano<b>s</b> (pianoes ✗)<br>💡 예외 2형제 — <b>piano</b>와 <b>roof</b>! '피아노와 지붕은 그냥 s' 라고 외워두면 시험에서 바로 떠올라요 😄"},
+{"src":"7. 규칙 복수형 ① — +s 와 +es","type":"short","q":"다음 명사의 <b>복수형</b>을 직접 쓰세요.<br><b>bench →</b>","answers":["benches"],"answer":"benches","hint":"-ch로 끝나니까 뒤에 무엇을 붙일까요? (소문자로)","exp":"정답은 <b>benches</b>! 🪑<br>b-e-n-c-h + e-s = <b>benches</b><br>· <b>ch</b>를 빠뜨리지 않기 ✅<br>· -ch로 끝나니 <b>-es</b> 붙이기 ✅<br>💡 4영역 끝! 규칙 복수형을 이렇게 많이 연습했으니 이제 자신 있게 쓸 수 있을 거예요. 정말 잘했어요 👏"},
+
+/* ═══════════ 5영역 · 불규칙 복수형 & 단수형=복수형 (41~50) ═══════════ */
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Two ( ) are talking. (man)</b>","choices":["men","mans","mens","manes"],"answer":"men","exp":"정답은 <b>men</b>! 👨👨<br>man은 <b>불규칙 명사</b>라서 a가 e로 바뀌어요 → m<b>a</b>n → m<b>e</b>n<br>⚠️ mans ✗ / mens ✗ — 이미 '여럿'이라는 뜻이 들어 있으니 s를 또 붙이면 안 돼요!"},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Three ( ) are singing. (woman)</b>","choices":["women","womans","womens","womanes"],"answer":"women","exp":"정답은 <b>women</b>! 👩👩<br>woman → wom<b>e</b>n — man과 같은 방식으로 a가 e로 바뀌어요.<br>💡 서아는 교재에서 women을 정확히 맞혔어요! 👏 man/woman 짝을 함께 기억하면 더 튼튼해져요."},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>My ( ) are cold. (foot)</b>","choices":["feet","foots","footes","feets"],"answer":"feet","exp":"정답은 <b>feet</b>! 🦶🦶<br>foot → f<b>ee</b>t — oo가 ee로 바뀌는 불규칙 명사예요.<br>⚠️ feets ✗ — feet에 이미 '여럿'이 들어 있어요!"},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Brush your ( ) every day. (tooth)</b>","choices":["teeth","tooths","toothes","teeths"],"answer":"teeth","exp":"정답은 <b>teeth</b>! 🦷<br>tooth → t<b>ee</b>th — foot과 똑같이 oo가 ee로 바뀌어요.<br>💡 <b>foot → feet</b>, <b>tooth → teeth</b> 는 쌍둥이 규칙! 함께 외우면 두 배로 쉬워요 😄"},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>Two ( ) are running. (child)</b>","choices":["children","childs","childes","childrens"],"answer":"children","exp":"정답은 <b>children</b>! 🧒🧒<br>child는 뒤에 <b>ren</b>이 붙는 특별한 불규칙 명사예요 → child + ren<br>⚠️ childrens ✗ — s를 또 붙이면 안 돼요!<br>💡 서아는 교재에서 children을 정확히 맞혔어요 👏"},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>I saw two ( ) in the kitchen. (mouse)</b>","choices":["mice","mouses","mouse","mices"],"answer":"mice","exp":"정답은 <b>mice</b>! 🐭🐭<br>mouse → <b>mice</b> — 모양이 통째로 바뀌는 불규칙 명사예요.<br>불규칙 6형제: man→men · woman→women · foot→feet · tooth→teeth · child→children · mouse→mice"},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>I can see three ( ) in the water. (fish)</b>","choices":["fish","fishs","fishes","fishies"],"answer":"fish","exp":"정답은 <b>fish</b>! 🐟🐟🐟<br>fish는 <b>단수형과 복수형이 똑같은</b> 명사예요. 세 마리여도 그냥 fish!<br>같은 팀: sheep(양) · deer(사슴)<br>💡 물고기·양·사슴은 아무리 많아도 <b>옷을 갈아입지 않아요</b> 🐑"},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>There are five ( ) on the farm. (sheep)</b>","choices":["sheep","sheeps","sheepes","sheepies"],"answer":"sheep","exp":"정답은 <b>sheep</b>! 🐑🐑<br>five(다섯)가 있어도 sheep은 <b>그대로</b>예요.<br>💡 서아는 교재에서 이 문제를 정확히 맞혔어요! 👏 숫자에 속지 않고 '아, 얘는 모양이 안 변하지!' 하고 떠올린 거예요 🌟"},
+{"src":"9. 불규칙 복수형 & 단수형=복수형","q":"( ) 안에 알맞은 말을 고르세요.<br><b>We saw six ( ) in the forest. (deer)</b>","choices":["deer","deers","deeres","deeries"],"answer":"deer","exp":"정답은 <b>deer</b>! 🦌🦌<br>deer도 <b>단수형과 복수형이 같은</b> 명사예요.<br>fish · sheep · deer — 이 셋은 세트로 외워요!<br>💡 '<b>물양사</b>(물고기·양·사슴)는 그대로!' 라고 줄여서 기억해봐요 😄"},
+{"src":"10. 복수형 총정리 — 순서대로 확인하기","type":"short","q":"다음 명사의 <b>복수형</b>을 직접 쓰세요.<br><b>child →</b>","answers":["children"],"answer":"children","hint":"뒤에 ren이 붙어요 (소문자로)","exp":"정답은 <b>children</b>! 🧒<br>child + <b>ren</b> = children — 불규칙 명사라 통째로 외워야 해요.<br>🎉 <b>50문항 전부 끝났어요!</b> 명사 찾기 → 셀 수 있는·없는 명사 → a/an → 규칙 복수형 → 불규칙 복수형까지, 지금까지 배운 걸 전부 한 번씩 훑었어요.<br>여기까지 끝까지 해낸 서아, 정말 대단해요! 👏🌷"}
+];
+
+var SECTIONS = [
+  { name: "1영역 · 명사 찾기", start: 0,  end: 10, cards: ["1. 명사란? — 이름을 나타내는 말", "2. 명사가 아닌 말 — 동사 · 형용사 구별하기"] },
+  { name: "2영역 · 셀 수 있는 명사 / 셀 수 없는 명사", start: 10, end: 20, cards: ["3. 셀 수 있는 명사 — 4가지 종류", "4. 셀 수 없는 명사 — 4가지 종류 ★사람 이름 · 나라도 포함!"] },
+  { name: "3영역 · a · an · X", start: 20, end: 30, cards: ["5. a 와 an — 눈이 아니라 '발음'으로 결정!", "6. a/an을 쓰지 않는 자리 — X 표시 연습"] },
+  { name: "4영역 · 규칙 복수형", start: 30, end: 40, cards: ["7. 규칙 복수형 ① — +s 와 +es", "8. 규칙 복수형 ② — -ies / -ves 와 예외"] },
+  { name: "5영역 · 불규칙 복수형", start: 40, end: 50, cards: ["9. 불규칙 복수형 & 단수형=복수형", "10. 복수형 총정리 — 순서대로 확인하기"] }
+];
+var NSEC = SECTIONS.length;
+function secIndex(i) {
+  for (var s = 0; s < NSEC; s++) { if (i < SECTIONS[s].end) return s; }
+  return NSEC - 1;
+}
+
+/* ══════ 정답 위치 균등 분산 셔플 (주관식 제외, 영역별로 따로 분산) ══════ */
+function shuffleArr(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function balancedAssign(n, k) {
+  var pool = [];
+  var base = Math.floor(n / k);
+  for (var p = 0; p < k; p++) { for (var c = 0; c < base; c++) pool.push(p); }
+  var remainder = n - pool.length;
+  var extraPositions = shuffleArr([0, 1, 2, 3]).slice(0, remainder);
+  extraPositions.forEach(function (p) { pool.push(p); });
+  return shuffleArr(pool);
+}
+(function prepareShuffledChoices() {
+  SECTIONS.forEach(function (sec) {
+    var mcqIdx = [];
+    for (var idx = sec.start; idx < sec.end; idx++) {
+      if (ALL[idx].type !== "short") mcqIdx.push(idx);
+    }
+    var targetPositions = balancedAssign(mcqIdx.length, 4);
+    mcqIdx.forEach(function (idx, mi) {
+      var q = ALL[idx];
+      var shuffled = shuffleArr(q.choices);
+      var curPos = shuffled.indexOf(q.answer);
+      var target = targetPositions[mi];
+      var tmp = shuffled[target]; shuffled[target] = shuffled[curPos]; shuffled[curPos] = tmp;
+      q.shuffled = shuffled;
+    });
+  });
+})();
+
+/* ══════ 주관식 답 비교 ══════ */
+function normAns(s) {
+  return String(s).toLowerCase()
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?,]+$/g, "")
+    .trim();
+}
+function shortOk(q, typed) {
+  var t = normAns(typed);
+  return q.answers.some(function (a) { return normAns(a) === t; });
+}
+
+/* ══════ 진행 상태 ══════ */
+var studentName = "";
+var current = 0;
+var answersLog = [];
+var elapsed = [0, 0, 0, 0, 0];
+var sent = [false, false, false, false, false];
+var lastTick = 0;
+var curSec = 0;
+var cardIdx = 0;
+
+/* ══════ 진행 자동 저장 ══════ */
+var SAVE_KEY = "clinic-ksa-0812";
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      v: 1, name: studentName, current: current, log: answersLog, elapsed: elapsed, sent: sent,
+      choices: ALL.map(function (q) { return q.shuffled || null; })
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  try {
+    var s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return (s && s.v === 1 && s.name && s.log) ? s : null;
+  } catch (e) { return null; }
+}
+function clearState() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+function show(id) {
+  ["start-card", "resume-card", "cards-card", "quiz-card", "sec-result-card"].forEach(function (c) {
+    document.getElementById(c).classList.toggle("hidden", c !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ══════ 영역별 개념 카드 화면 ══════ */
+function showSectionCards(si) {
+  curSec = si;
+  cardIdx = 0;
+  show("cards-card");
+  showCard();
+}
+function showCard() {
+  var cards = SECTIONS[curSec].cards;
+  document.getElementById("card-num").textContent = "개념 카드 " + (cardIdx + 1) + " / " + cards.length;
+  document.getElementById("card-sec").textContent = SECTIONS[curSec].name.split(" · ")[0];
+  document.getElementById("card-bar").style.width = ((cardIdx + 1) / cards.length * 100) + "%";
+  document.getElementById("cardbox").innerHTML = "<h2>" + cards[cardIdx] + "</h2>" + TIPS[cards[cardIdx]];
+  document.getElementById("card-prev").classList.toggle("hidden", cardIdx === 0);
+  document.getElementById("card-next").textContent =
+    (cardIdx === cards.length - 1) ? "개념 정리 끝! 이제 문제 풀러 가기 →" : "다음 카드 →";
+  window.scrollTo(0, 0);
+}
+document.getElementById("card-next").addEventListener("click", function () {
+  if (cardIdx < SECTIONS[curSec].cards.length - 1) { cardIdx++; showCard(); }
+  else { show("quiz-card"); showQuestion(); }
+});
+document.getElementById("card-prev").addEventListener("click", function () {
+  if (cardIdx > 0) { cardIdx--; showCard(); }
+});
+document.getElementById("card-skip").addEventListener("click", function () {
+  show("quiz-card"); showQuestion();
+});
+
+/* ══════ 시작 / 이어하기 ══════ */
+var nameInput = document.getElementById("name-input");
+var startBtn = document.getElementById("start-btn");
+nameInput.addEventListener("input", function () {
+  startBtn.disabled = nameInput.value.trim().length === 0;
+});
+nameInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && !startBtn.disabled) startBtn.click();
+});
+startBtn.addEventListener("click", function () {
+  studentName = nameInput.value.trim();
+  if (!studentName) return;
+  clearState();
+  current = 0; answersLog = []; elapsed = [0, 0, 0, 0, 0]; sent = [false, false, false, false, false];
+  lastTick = Date.now();
+  saveState();
+  showSectionCards(0);
+});
+
+var savedState = loadState();
+if (savedState && savedState.current < ALL.length && savedState.log.length > 0) {
+  document.getElementById("resume-info").textContent =
+    savedState.name + " · " + savedState.log.length + "문제까지 푼 기록이 있어요. 이어서 풀까요?";
+  show("resume-card");
+}
+document.getElementById("resume-btn").addEventListener("click", function () {
+  studentName = savedState.name;
+  current = savedState.current;
+  answersLog = savedState.log;
+  elapsed = savedState.elapsed || [0, 0, 0, 0, 0];
+  sent = savedState.sent || [false, false, false, false, false];
+  if (savedState.choices) {
+    ALL.forEach(function (q, i) { if (savedState.choices[i]) q.shuffled = savedState.choices[i]; });
+  }
+  lastTick = Date.now();
+  var si = secIndex(Math.max(0, current - 1));
+  curSec = secIndex(current);
+  if (current === SECTIONS[si].end && answersLog.length === current) {
+    showSectionResult(si);
+  } else {
+    show("quiz-card");
+    showQuestion();
+  }
+});
+document.getElementById("restart-btn").addEventListener("click", function () {
+  clearState();
+  show("start-card");
+});
+
+/* ══════ 문제 표시 ══════ */
+var CIRCLED = ["①", "②", "③", "④"];
+function showQuestion() {
+  var q = ALL[current];
+  var si = secIndex(current);
+  curSec = si;
+  var sec = SECTIONS[si];
+  document.getElementById("prog-num").textContent =
+    sec.name.split(" · ")[0] + "  ·  " + (current - sec.start + 1) + " / " + (sec.end - sec.start);
+  document.getElementById("prog-pct").textContent = "전체 " + Math.round(current / ALL.length * 100) + "%";
+  document.getElementById("bar-fill").style.width = ((current - sec.start) / (sec.end - sec.start) * 100) + "%";
+  document.getElementById("srctag").textContent = q.src;
+  document.getElementById("tipinner").innerHTML = "<b>" + q.src + "</b><br>" + (TIPS[q.src] || "");
+  document.getElementById("tipbox").open = false;
+  document.getElementById("qtext").innerHTML = "Q" + (current + 1) + ". " + q.q;
+  var box = document.getElementById("choices");
+  box.innerHTML = "";
+  if (q.type === "short") {
+    document.getElementById("keyhint").classList.add("hidden");
+    var wrapDiv = document.createElement("div");
+    wrapDiv.className = "short-box";
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "short-input";
+    inp.autocomplete = "off";
+    inp.placeholder = "답을 직접 입력하세요 (영어)";
+    var hint = document.createElement("p");
+    hint.className = "short-hint";
+    hint.textContent = q.hint ? "✍️ " + q.hint : "✍️ 철자까지 정확하게 쓰세요";
+    var submitBtn = document.createElement("button");
+    submitBtn.className = "btn";
+    submitBtn.textContent = "확인";
+    submitBtn.addEventListener("click", function () {
+      var v = inp.value.trim();
+      if (!v) { inp.focus(); return; }
+      pick(v);
+    });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); submitBtn.click(); }
+    });
+    wrapDiv.appendChild(inp);
+    wrapDiv.appendChild(hint);
+    wrapDiv.appendChild(submitBtn);
+    box.appendChild(wrapDiv);
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 50);
+  } else {
+    document.getElementById("keyhint").classList.remove("hidden");
+    q.shuffled.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.className = "choice";
+      b.innerHTML = '<span class="num">' + CIRCLED[i] + "</span>" + c;
+      b.addEventListener("click", function () { pick(c); });
+      box.appendChild(b);
+    });
+  }
+  lastTick = Date.now();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("keydown", function (e) {
+  if (document.getElementById("quiz-card").classList.contains("hidden")) return;
+  if (document.getElementById("short-input") && document.activeElement === document.getElementById("short-input")) return;
+  var q = ALL[current];
+  if (!q || q.type === "short") return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= q.shuffled.length) pick(q.shuffled[n - 1]);
+});
+
+var locked = false;
+function pick(choice) {
+  if (locked) return; locked = true;
+  var q = ALL[current];
+  var si = secIndex(current);
+  var ok = (q.type === "short") ? shortOk(q, choice) : (choice === q.answer);
+  answersLog.push({ no: current + 1, ok: ok, chosen: choice, answer: q.answer });
+  elapsed[si] += Math.min(120, Math.round((Date.now() - lastTick) / 1000));
+  current++;
+  saveState();
+  setTimeout(function () {
+    locked = false;
+    if (current === SECTIONS[si].end) showSectionResult(si);
+    else showQuestion();
+  }, 250);
+}
+
+/* ══════ 영역 결과 ══════ */
+function secStats(si) {
+  var sec = SECTIONS[si];
+  var slice = answersLog.slice(sec.start, sec.end);
+  var score = slice.filter(function (l) { return l.ok; }).length;
+  var wrong = slice.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return { slice: slice, score: score, total: sec.end - sec.start, wrong: wrong };
+}
+function sectionMsg(si) {
+  var st = secStats(si);
+  return "[영핏 기초 문법 쌍둥이 클리닉 " + (si + 1) + "/" + NSEC + " 결과]\n학생: " + studentName +
+         "\n영역: " + SECTIONS[si].name +
+         "\n점수: " + st.score + "/" + st.total +
+         "\n풀이 시간: " + Math.max(1, Math.round(elapsed[si] / 60)) + "분" +
+         "\n틀린 문항: " + (st.wrong.length ? st.wrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function totalMsg() {
+  var parts = SECTIONS.map(function (s, si) {
+    var st = secStats(si);
+    return (si + 1) + "영역 " + st.score + "/" + st.total;
+  });
+  var totalScore = answersLog.filter(function (l) { return l.ok; }).length;
+  var allWrong = answersLog.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return "[영핏 기초 문법 쌍둥이 클리닉 최종 결과]\n학생: " + studentName +
+         "\n퀴즈: 김서아 기초 문법 쌍둥이 클리닉 (50문항)" +
+         "\n" + parts.join(" / ") +
+         "\n총점: " + totalScore + "/" + ALL.length +
+         "\n틀린 문항: " + (allWrong.length ? allWrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function copyText(btn, text, doneLabel) {
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = doneLabel;
+  }).catch(function () {
+    prompt("아래 내용을 길게 눌러 복사하세요", text);
+  });
+}
+
+function showSectionResult(si) {
+  var st = secStats(si);
+  var isLast = si === NSEC - 1;
+  document.getElementById("sec-result-title").textContent =
+    isLast ? "모든 영역 완료! 정말 수고했어요 🎉" : (si + 1) + "영역 완료! 잘했어요 👏";
+  document.getElementById("sec-score").textContent = st.score + " / " + st.total;
+  document.getElementById("sec-wrong").textContent =
+    st.wrong.length ? "틀린 문항: " + st.wrong.join(", ") : "이 영역 전부 정답! 최고예요! 🏆";
+
+  var copyBtn = document.getElementById("sec-copy-btn");
+  copyBtn.textContent = (si + 1) + "영역 결과 복사 (카톡용)";
+  copyBtn.onclick = function () { copyText(copyBtn, sectionMsg(si), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+
+  var nextBtn = document.getElementById("next-sec-btn");
+  if (isLast) {
+    nextBtn.classList.add("hidden");
+    var totalScore = answersLog.filter(function (l) { return l.ok; }).length;
+    document.getElementById("total-block").classList.remove("hidden");
+    document.getElementById("total-score").textContent = totalScore + " / " + ALL.length;
+    document.getElementById("total-detail").textContent =
+      SECTIONS.map(function (s, idx) { var t = secStats(idx); return (idx + 1) + "영역 " + t.score + "/" + t.total; }).join("  ·  ");
+    var totalBtn = document.getElementById("total-copy-btn");
+    totalBtn.onclick = function () { copyText(totalBtn, totalMsg(), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+  } else {
+    nextBtn.classList.remove("hidden");
+    document.getElementById("total-block").classList.add("hidden");
+    nextBtn.textContent = "쉬었다가 " + (si + 2) + "영역 개념 카드 보기 →";
+    nextBtn.onclick = function () { showSectionCards(si + 1); };
+  }
+
+  var expBox = document.getElementById("sec-explanations");
+  expBox.innerHTML = "";
+  st.slice.forEach(function (log) {
+    var q = ALL[log.no - 1];
+    var d = document.createElement("div");
+    d.className = "exp" + (log.ok ? "" : " wrong");
+    var ansLine = log.ok ? "" : '<span class="ans-line">내가 쓴/고른 답: ' + String(log.chosen).replace(/</g, "&lt;") + " → 정답: " + q.answer.replace(/<[^>]*>/g, "") + "</span>";
+    d.innerHTML = '<div class="exp-head"><b>Q' + log.no + " " +
+      (log.ok ? "정답! ✓" : "오답 - 다시 보기") + "</b></div>" + ansLine + q.exp;
+    expBox.appendChild(d);
+  });
+
+  if (!sent[si]) {
+    sent[si] = true;
+    saveState();
+    engfitSubmit({
+      quizId: "clinic-ksa-0812-p" + (si + 1),
+      quizTitle: "김서아 기초 문법 쌍둥이 클리닉 " + (si + 1) + "영역",
+      student: studentName,
+      score: st.score,
+      total: st.total,
+      wrong: st.wrong,
+      durationSec: elapsed[si],
+      detail: st.slice
+    });
+  }
+  show("sec-result-card");
+}
+</script>
+</body>
+</html>
